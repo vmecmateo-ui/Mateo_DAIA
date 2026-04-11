@@ -49,13 +49,14 @@ fi
 
 # Iniciar servidor estático para el frontend
 echo -e "${YELLOW}Iniciando servidor frontend en puerto $FRONTEND_PORT...${NC}"
-python3 -m http.server $FRONTEND_PORT > /dev/null 2>&1 &
+cd src/presentation/static && python3 -m http.server $FRONTEND_PORT > /dev/null 2>&1 &
 FRONTEND_PID=$!
+cd - > /dev/null
 
 sleep 1
 
 if curl -s http://localhost:$FRONTEND_PORT > /dev/null 2>&1; then
-    echo -e "${GREEN}✓ Frontend disponible en http://localhost:$FRONTEND_PORT/chat.html${NC}"
+    echo -e "${GREEN}✓ Frontend disponible en http://localhost:$FRONTEND_PORT/html/chat.html${NC}"
 else
     echo -e "${RED}✗ Error al iniciar frontend${NC}"
     kill $BACKEND_PID 2>/dev/null
@@ -68,8 +69,8 @@ echo -e "${GREEN}========================================"
 echo "✓ Aplicación iniciada correctamente"
 echo "========================================"
 echo ""
-echo -e "📱 Frontend (Chat):    ${YELLOW}http://localhost:$FRONTEND_PORT/chat.html${NC}"
-echo -e "📱 Frontend Original:  ${YELLOW}http://localhost:$FRONTEND_PORT/index.html${NC}"
+echo -e "📱 Frontend (Chat):    ${YELLOW}http://localhost:$FRONTEND_PORT/html/chat.html${NC}"
+echo -e "📱 Frontend (Inicio):  ${YELLOW}http://localhost:$FRONTEND_PORT/html/index.html${NC}"
 echo -e "⚙️  Backend API:        ${YELLOW}http://localhost:$PORT${NC}"
 echo ""
 echo "Abre tu navegador en la URL del chat para comenzar!"

@@ -7,15 +7,15 @@
       "use": "@vercel/python"
     },
     {
-      "src": "chat.html",
+      "src": "src/presentation/static/html/chat.html",
       "use": "@vercel/static"
     },
     {
-      "src": "chat-app.js",
+      "src": "src/presentation/static/js/chat-app.js",
       "use": "@vercel/static"
     },
     {
-      "src": "chat-styles.css",
+      "src": "src/presentation/static/css/chat-styles.css",
       "use": "@vercel/static"
     }
   ],
@@ -32,5 +32,7 @@
       "src": "(.*)",
       "dest": "/$1"
     }
-  ]
+  ],
+  "buildCommand": "pip install -r requirements.txt",
+  "outputDirectory": "."
 }

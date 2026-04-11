@@ -17,13 +17,13 @@ import google.generativeai as genai
 
 # IMPORTAR desde la arquitectura limpia
 from src.infrastructure.repositories import VehicleRepository, ConfigRepository
+from src.infrastructure.vehicles_db import VEHICLES_DATABASE
 from src.application.services import (
     RecommendationService,
     ChatService,
     PreferenceExtractionService
 )
 from src.config import GEMINI_API_KEY, SYSTEM_PROMPT
-from vehicles_db import VEHICLES_DATABASE
 
 # ========================
 # INICIALIZACIÓN
