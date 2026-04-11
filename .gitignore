@@ -1,5 +1,6 @@
 # Entorno
 .env
+.env.key         # ← Clave privada de cifrado (NUNCA committear)
 .env.local
 .env*.local
 venv/

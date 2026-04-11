@@ -4,6 +4,18 @@ Configuration Module - Centraliza todas las configuraciones del sistema
 
 import os
 from typing import Dict, List
+from pathlib import Path
+
+# === LOAD ENCRYPTED ENV IF EXISTS ===
+# En producción (Vercel), las variables están en env secretas
+# En desarrollo, cargamos desde .env o .env.encrypted
+env_encrypted = Path(".env.encrypted")
+if env_encrypted.exists():
+    try:
+        from src.config.encryptor import load_encrypted_env
+        load_encrypted_env()
+    except Exception as e:
+        print(f"⚠️  No se pudo cargar .env.encrypted: {e}")
 
 # === ENVIRONMENT ===
 DEBUG_MODE = os.getenv("DEBUG", "True").lower() == "true"
