@@ -7,19 +7,27 @@
       "use": "@vercel/python"
     },
     {
-      "src": "src/presentation/static/html/chat.html",
+      "src": "api/mcp.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "chat.html",
       "use": "@vercel/static"
     },
     {
-      "src": "src/presentation/static/js/chat-app.js",
+      "src": "chat-app.js",
       "use": "@vercel/static"
     },
     {
-      "src": "src/presentation/static/css/chat-styles.css",
+      "src": "chat-styles.css",
       "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "/mcp(.*)",
+      "dest": "/api/mcp.py"
+    },
     {
       "src": "/api/(.*)",
       "dest": "/api/index.py"
@@ -32,7 +40,5 @@
       "src": "(.*)",
       "dest": "/$1"
     }
-  ],
-  "buildCommand": "pip install -r requirements.txt",
-  "outputDirectory": "."
+  ]
 }

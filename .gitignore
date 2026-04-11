@@ -1,2 +1,20 @@
-.vercel
+# Entorno
+.env
+.env.local
 .env*.local
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Vercel
+.vercel
+
+# IDEs
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
