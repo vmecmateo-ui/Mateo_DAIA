@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asesor de Automóviles - Chat Inteligente</title>
+  <link rel="stylesheet" href="chat-styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1>🚗 Asesor de Automóviles</h1>
+        <p>Chat inteligente con IA para encontrar tu vehículo ideal</p>
+      </div>
+      <button id="clearBtn" class="btn-icon" title="Limpiar conversación">🔄</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Chat Area -->
+      <section class="chat-section">
+        <div class="chat-container">
+          <!-- Welcome Message -->
+          <div class="message-group welcome">
+            <div class="message assistant">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <p>¡Hola! Soy tu asesor de automóviles impulsado por IA. 🎯</p>
+                <p>Podemos conversar libremente: hazme preguntas, explica tu estilo de vida o dime qué te preocupa de un auto nuevo.</p>
+                <p><strong>Si quieres, puedes comenzar con algo así:</strong></p>
+                <ul>
+                  <li>💰 "Tengo $25,000 y quiero un auto para la familia"</li>
+                  <li>🏙️ "Necesito algo cómodo para ciudad y viajes cortos"</li>
+                  <li>🔋 "Quiero algo ecológico y con buen consumo"</li>
+                  <li>⚡ "¿Qué auto me recomiendas si busco tecnología y confort?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages Container -->
+          <div id="messagesContainer" class="messages-container"></div>
+
+          <!-- Loading Indicator -->
+          <div id="loadingIndicator" class="message-group loading hidden">
+            <div class="message assistant">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <div class="typing-indicator">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+          <form id="chatForm" class="chat-form">
+            <input
+              type="text"
+              id="messageInput"
+              placeholder="Escribe tu pregunta aquí... (ej: 'Tengo $30k de presupuesto para familia')"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-send">Enviar</button>
+          </form>
+          <p class="input-hint">💡 Escribe naturalmente, el IA entiende tus preferencias</p>
+        </div>
+      </section>
+
+      <!-- Sidebar: Advisor, Brands & Recommendations -->
+      <aside class="sidebar">
+        <div class="sidebar-section advisor-panel">
+          <div class="advisor-header">
+            <div>
+              <h3>🧠 Asesor virtual personalizado</h3>
+              <p>Habla con el asistente para recibir recomendaciones basadas en tu estilo de vida, presupuesto y expectativas.</p>
+            </div>
+            <button id="startAdviceBtn" class="btn-primary">Iniciar asesoría</button>
+          </div>
+          <div class="advisor-stats">
+            <div class="stat-chip">
+              <span>Vehículos disponibles: <strong id="totalVehicles">-</strong></span>
+            </div>
+            <div class="stat-chip">
+              <span>Atención 24/7</span>
+            </div>
+            <div class="stat-chip">
+              <span>Recomendaciones personalizadas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>🚘 Marcas destacadas</h3>
+          <div id="brandsContainer" class="brand-grid"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>⭐ Modelos populares</h3>
+          <div id="modelsContainer" class="model-grid"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>📋 Recomendaciones</h3>
+          <div id="recommendationsContainer" class="recommendations-container">
+            <p class="empty-state">El asistente te entregará las mejores opciones basadas en tu conversación.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Impulsado por Gemini AI | Datos en tiempo real de 45+ vehículos</p>
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div id="vehicleModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div id="vehicleDetailsContent"></div>
+    </div>
+  </div>
+
+  <script src="chat-app.js"></script>
+</body>
+</html>

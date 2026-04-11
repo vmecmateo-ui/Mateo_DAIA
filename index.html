@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asesor de Compra de Automóviles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <h1>Asesor de Compra de Automóviles</h1>
+        <p>Encuentra tu vehículo ideal con un asistente interactivo y recomendaciones personalizadas.</p>
+      </div>
+      <div class="hero-badge">Vercel Static Frontend</div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Ingresa tus preferencias</h2>
+        <form id="preferencesForm">
+          <label for="presupuesto">Presupuesto</label>
+          <select id="presupuesto" required>
+            <option value="bajo">Bajo (hasta $25,000)</option>
+            <option value="medio">Medio ($25,000 - $50,000)</option>
+            <option value="alto">Alto ($50,000 - $100,000)</option>
+            <option value="muy_alto">Muy Alto (más de $100,000)</option>
+          </select>
+
+          <label for="tipoUso">Uso principal</label>
+          <select id="tipoUso" required>
+            <option value="ciudad">Ciudad</option>
+            <option value="familia">Familia</option>
+            <option value="aventura">Aventura/Viajes</option>
+            <option value="trabajo">Trabajo/Carga</option>
+            <option value="deportivo">Deportivo</option>
+            <option value="ecologico">Ecológico</option>
+          </select>
+
+          <label for="tamano">Tamaño preferido</label>
+          <select id="tamano" required>
+            <option value="compacto">Compacto</option>
+            <option value="mediano">Mediano</option>
+            <option value="grande">Grande</option>
+          </select>
+
+          <label for="eficiencia">Importancia del consumo</label>
+          <select id="eficiencia" required>
+            <option value="1">No es importante</option>
+            <option value="2">Poco importante</option>
+            <option value="3">Importante</option>
+            <option value="4">Muy importante</option>
+          </select>
+
+          <label for="caracteristicas">Características deseadas</label>
+          <select id="caracteristicas" required>
+            <option value="ninguna">Ninguna</option>
+            <option value="lujo">Lujo</option>
+            <option value="tecnologia">Tecnología</option>
+            <option value="ambas">Ambas</option>
+          </select>
+
+          <button type="submit">Obtener recomendaciones</button>
+        </form>
+      </section>
+
+      <section id="results" class="card hidden">
+        <h2>Recomendaciones</h2>
+        <div id="resultsContent"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Proyecto Mateo_DAIA - Frontend desplegable en Vercel</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

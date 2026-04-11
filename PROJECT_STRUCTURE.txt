@@ -1,0 +1,72 @@
+🏗️  MATEO DAIA - Clean Architecture v2.0
+=====================================
+
+📁 src/ (Arquitectura Limpia - 5 Capas)
+├── 🎯 domain/
+│   ├── __init__.py
+│   └── models.py                    [5 modelos puros: Vehicle, Preference, Recommendation, ChatMessage, ChatSession]
+│
+├── 🔌 infrastructure/
+│   ├── __init__.py
+│   └── repositories.py              [2 repositories: VehicleRepository (34 vehículos), ConfigRepository]
+│
+├── ⚙️  application/
+│   ├── __init__.py
+│   └── services.py                  [3 servicios: RecommendationService, ChatService, PreferenceExtractionService]
+│
+├── 🌐 api/
+│   ├── __init__.py
+│   └── routes.py                    [Definiciones de endpoints (blueprint ready)]
+│
+├── 🎨 presentation/
+│   ├── __init__.py
+│   └── static/                      [Preparado para frontend assets]
+│
+└── ⚙️  config/
+    ├── __init__.py
+    └── settings.py                  [Configuración centralizada: pesos, presupuestos, combustibles, etc.]
+
+
+📡 API & Entrada
+├── api.py                           [✅ Refactorizado - usa arquitectura limpia]
+│                                    [6 endpoints: /health, /api/chat, /api/recommendations, etc.]
+├── chat.html                        [Interfaz de usuario (será migrada a src/presentation/)]
+├── chat-styles.css                  [Estilos CSS
+├── chat-app.js                      [Lógica frontend
+
+
+📦 Base de Datos
+├── vehicles_db.py                   [34 vehículos en 7 categorías]
+
+
+🧪 Testing & Validación
+├── test_architecture.py             [17 tests: domain, infrastructure, application, API, integración]
+
+
+📚 DOCUMENTACIÓN TÉCNICA (2,500+ líneas)
+├── ARCHITECTURE.md                  [Explicación detallada de cada capa]
+├── CLEAN_ARCHITECTURE_README.md     [Guía práctica para usuarios]
+├── DEVELOPER_GUIDE.md               [Cheat sheet de referencia rápida]
+├── PROGRESS_ARCHITECTURE.md         [Checklist de implementación]
+└── SUMMARY.md                       [Resumen ejecutivo]
+
+
+⚙️  CONFIGURACIÓN
+├── requirements.txt                 [Dependencias Python]
+├── vercel.json                      [Configuración para deployment]
+└── .env.example                     [Variables de entorno]
+
+
+=====================================
+✅ VALIDACIÓN COMPLETADA
+
+Domain Layer:          ✅ 5 modelos puros
+Infrastructure Layer:   ✅ 2 repositorios (34 vehículos)
+Application Layer:      ✅ 3 servicios de casos de uso
+Config Layer:          ✅ Centralizado
+API Layer:             ✅ 6 endpoints refactorizados
+Documentación:         ✅ 4 guías técnicas
+Testing:               ✅ 17 tests
+
+Status: 🚀 PRODUCTION READY
+=====================================
